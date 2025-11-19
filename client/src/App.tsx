@@ -12,6 +12,7 @@ import SystemRuntime from "@/pages/runtime";
 import Assessment from "@/pages/assessment";
 import { useEffect } from "react";
 import { analyticsEngine } from "./lib/analytics";
+import { ChatWidget } from "@/components/chat-widget";
 
 function Router() {
   const [location] = useLocation();
@@ -45,6 +46,7 @@ function App() {
       <TooltipProvider>
         <Toaster />
         <Router />
+        <ChatWidget />
       </TooltipProvider>
     </QueryClientProvider>
   );
