@@ -1,8 +1,9 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowRight, Brain, Users, BarChart3, Scale, Cpu, ClipboardCheck } from "lucide-react";
+import { ArrowRight, Brain, Users, BarChart3, Scale, Cpu, ClipboardCheck, Sparkles } from "lucide-react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
+import { PaymentDialog } from "@/components/payment-dialog";
 
 export default function Home() {
   const container = {
@@ -35,6 +36,13 @@ export default function Home() {
           <Link href="/assessment">
             <Button>Take Quiz</Button>
           </Link>
+          <PaymentDialog 
+            trigger={
+              <Button variant="outline" className="hidden sm:flex border-indigo-200 text-indigo-700 hover:bg-indigo-50 hover:text-indigo-800">
+                <Sparkles className="mr-2 h-4 w-4" /> Go Pro
+              </Button>
+            }
+          />
         </div>
       </nav>
 

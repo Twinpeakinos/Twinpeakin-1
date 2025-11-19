@@ -1,10 +1,11 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, BarChart2, Activity, MousePointerClick, AlertCircle } from "lucide-react";
+import { ArrowLeft, BarChart2, Activity, MousePointerClick, AlertCircle, Crown } from "lucide-react";
 import { Link } from "wouter";
 import { useEffect, useState } from "react";
 import { analyticsEngine } from "@/lib/analytics";
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, PieChart, Pie, Cell, LineChart, Line } from "recharts";
+import { PaymentDialog } from "@/components/payment-dialog";
 
 export default function Dashboard() {
   const [stats, setStats] = useState<any>(null);
@@ -54,6 +55,15 @@ export default function Dashboard() {
             <h1 className="font-serif text-3xl font-bold">Analytics Dashboard</h1>
           </div>
           <div className="flex gap-2">
+            <PaymentDialog 
+              trigger={
+                <Button className="bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 text-white border-0">
+                  <Crown className="mr-2 h-4 w-4" /> Upgrade to Pro
+                </Button>
+              }
+              planName="Pro Analytics"
+              price="$19.00"
+            />
             <Button variant="outline" onClick={() => analyticsEngine.flushEvents()}>
               Flush Buffer
             </Button>
