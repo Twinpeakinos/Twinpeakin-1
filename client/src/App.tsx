@@ -1,16 +1,35 @@
-import { Switch, Route } from "wouter";
+import { Switch, Route, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
+import Home from "@/pages/home";
+import Dashboard from "@/pages/dashboard";
+import PersonalityTypes from "@/pages/types";
+import Compare from "@/pages/compare";
+import { useEffect } from "react";
+import { analyticsEngine } from "./lib/analytics";
 
 function Router() {
+  const [location] = useLocation();
+
+  // Initialize analytics
+  useEffect(() => {
+    analyticsEngine.initialize(null);
+  }, []);
+
+  // Track page views
+  useEffect(() => {
+    analyticsEngine.trackEvent('page_view', { path: location });
+  }, [location]);
+
   return (
     <Switch>
-      {/* Add pages below */}
-      {/* <Route path="/" component={Home}/> */}
-      {/* Fallback to 404 */}
+      <Route path="/" component={Home} />
+      <Route path="/types" component={PersonalityTypes} />
+      <Route path="/compare" component={Compare} />
+      <Route path="/dashboard" component={Dashboard} />
       <Route component={NotFound} />
     </Switch>
   );
