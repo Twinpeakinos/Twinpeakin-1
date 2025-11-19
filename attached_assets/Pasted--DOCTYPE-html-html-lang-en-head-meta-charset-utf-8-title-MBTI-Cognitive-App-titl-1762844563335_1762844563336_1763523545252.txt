@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>MBTI Cognitive App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Simple MBTI cognitive assessment with instant results." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #111827;
+      --muted: #9ca3af;
+      --text: #e5e7eb;
+      --accent: #7c3aed;
+      --accent-2: #22d3ee;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --error: #ef4444;
+      --card: #1f2937;
+      --border: #374151;
+      --chip: #2a3344;
+      --chip-text: #cbd5e1;
+      --link: #93c5fd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, sans-serif;
+      background: linear-gradient(180deg, var(--bg), #0b1025 60%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    header {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 16px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .logo {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: radial-gradient(circle at 30% 30%, var(--accent), transparent 60%),
+                  radial-gradient(circle at 70% 70%, var(--accent-2), transparent 60%),
+                  linear-gradient(135deg, #283048, #161c2b);
+      border: 1px solid #273246;
+      box-shadow: 0 10px 30px rgba(124,58,237,.25);
+    }
+    .title {
+      font-weight: 700; font-size: 20px; letter-spacing: .2px;
+    }
+    .panel {
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.02));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.03);
+    }
+    .intro { margin: 8px 0 20px; color: var(--muted); }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; }
+    button, .btn {
+      background: linear-gradient(180deg, #2e2f44, #202234);
+      border: 1px solid #3a3d5a;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 14px; cursor: pointer;
+      transition: transform .04s ease, box-shadow .15s ease;
+      font-size: 14px;
+    }
+    button:hover, .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(124,58,237,.25);
+    }
+    button.primary {
+      background: linear-gradient(180deg, #7c3aed, #5b21b6);
+      border-color: #6d28d9;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 720px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+    .question {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .q-top {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      margin-bottom: 10px;
+    }
+    .q-index {
+      font-size: 12px; color: var(--muted);
+      background: #111827; border: 1px solid #273246;
+      padding: 2px 8px; border-radius: 999px;
+      white-space: nowrap;
+    }
+    .q-text { font-weight: 600; line-height: 1.35; flex: 1; }
+    .scale {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px;
+      align-items: center; margin-top: 8px;
+    }
+    .scale label {
+      display: block; text-align: center; font-size: 12px; color: var(--muted);
+      cursor: pointer;
+    }
+    .scale input[type="radio"] { display: none; }
+    .dot {
+      width: 100%; height: 26px; border-radius: 14px;
+      background: #0f1627;
+      border: 1px solid #283248;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #98a0b4;
+      user-select: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .scale input[type="radio"]:checked + .dot {
+      background: linear-gradient(180deg, #1d2a4a, #15203a);
+      color: #dbe3f5;
+      border-color: #3f4b6b;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), 0 8px 18px rgba(11,21,40,.4);
+    }
+    .legend {
+      display: flex; justify-content: space-between; margin-top: 6px;
+      font-size: 12px; color: var(--muted);
+    }
+    .progress-wrap {
+      margin: 16px 0 8px;
+    }
+    progress {
+      width: 100%; height: 14px; border-radius: 999px; overflow: hidden; appearance: none;
+    }
+    progress::-webkit-progress-bar {
+      background: #0e1431; border: 1px solid #1e2a49;
+      border-radius: 999px;
+    }
+    progress::-webkit-progress-value {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-right: 1px solid #60a5fa;
+    }
+    .warn { color: var(--warn); font-size: 14px; margin-top: 8px; }
+    .footer {
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 14px;
+      align-items: flex-end;
+    }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      background: var(--chip); color: var(--chip-text);
+      border: 1px solid #334155;
+      border-radius: 999px; padding: 4px 10px; font-size: 12px;
+    }
+    .results {
+      margin-top: 18px; display: none;
+    }
+    .result-card {
+      background: linear-gradient(180deg, rgba(34,211,238,.08), rgba(124,58,237,.08));
+      border: 1px solid #334155;
+      border-radius: 16px; padding: 16px;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #0f172a; border: 1px solid #334155; padding: 6px 10px; border-radius: 12px;
+      font-weight: 700; letter-spacing: .5px;
+      font-size: 18px;
+    }
+    .desc { color: #cbd5e1; margin-top: 8px; line-height: 1.5; }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .small { font-size: 12px; color: var(--muted); }
+    .right { text-align: right; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div class="title">MBTI Cognitive App</div>
+          <div class="small">Self-reflection tool. Not a clinical assessment.</div>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="btnReset" title="Reset answers">Reset</button>
+        <button id="btnShare" title="Copy shareable results link">Share</button>
+        <button id="btnPrint" title="Print results">Print</button>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="intro">
+        Answer honestly. Scale from 1 (strongly disagree) to 7 (strongly agree). Questions span E–I, S–N, T–F, and J–P.
+      </div>
+
+      <div class="progress-wrap">
+        <progress id="progress" max="20" value="0"></progress>
+        <div class="legend">
+          <span id="progressText">0 / 20 answered</span>
+          <span class="small">Auto-saves in your browser</span>
+        </div>
+      </div>
+
+      <div class="grid" id="questions"></div>
+
+      <div class="footer">
+        <div class="chips">
+          <div class="chip">E–I: Extraversion vs Introversion</div>
+          <div class="chip">S–N: Sensing vs iNtuition</div>
+          <div class="chip">T–F: Thinking vs Feeling</div>
+          <div class="chip">J–P: Judging vs Perceiving</div>
+        </div>
+        <div class="right">
+          <button class="primary" id="btnSeeResults">See results</button>
+          <div id="incompleteMsg" class="warn" style="display:none;">Please answer all questions.</div>
+        </div>
+      </div>
+
+      <div class="results" id="results">
+        <div class="result-card">
+          <div class="badge" id="typeBadge">TYPE: ????</div>
+          <div class="desc" id="typeDesc"></div>
+          <div class="grid" style="margin-top:12px;">
+            <div class="panel">
+              <strong>Dichotomy breakdown</strong>
+              <div id="breakdown" class="small" style="margin-top:6px;"></div>
+            </div>
+            <div class="panel">
+              <strong>Shareable link</strong>
+              <div class="small">Anyone with this link will see your type only, not your answers.</div>
+              <div id="shareLinkWrap" style="margin-top:8px;">
+                <code id="shareLink" style="word-break: break-all; font-size: 11px;"></code>
+              </div>
+            </div>
+          </div>
+          <div class="small" style="margin-top:10px;">
+            Disclaimer: MBTI is a popular framework but not a diagnostic instrument. Use for reflection.
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // MBTI Questions
+    const QUESTIONS = [
+      // E–I
+      { axis: 'EI', key: 'E', text: 'I feel energized by social gatherings and group activities.' },
+      { axis: 'EI', key: 'I', text: 'I prefer deep one-on-one conversations over large group discussions.' },
+      { axis: 'EI', key: 'E', text: 'I speak to think; brainstorming aloud helps me clarify ideas.' },
+      { axis: 'EI', key: 'I', text: 'Quiet time alone is essential for me to recharge.' },
+      { axis: 'EI', key: 'E', text: 'I enjoy meeting new people and initiating conversations.' },
+
+      // S–N
+      { axis: 'SN', key: 'S', text: 'I rely on concrete facts and details when making decisions.' },
+      { axis: 'SN', key: 'N', text: 'I focus on patterns, possibilities, and the big picture.' },
+      { axis: 'SN', key: 'S', text: 'I trust experience and what is proven to work.' },
+      { axis: 'SN', key: 'N', text: 'I enjoy imagining future scenarios and novel ideas.' },
+      { axis: 'SN', key: 'S', text: 'I prefer practical, step-by-step instructions.' },
+
+      // T–F
+      { axis: 'TF', key: 'T', text: 'I value logic and objective analysis over personal considerations.' },
+      { axis: 'TF', key: 'F', text: 'I consider how decisions affect people and relationships.' },
+      { axis: 'TF', key: 'T', text: 'I critique ideas directly without worrying much about tone.' },
+      { axis: 'TF', key: 'F', text: 'Harmony and empathy are important in my communication.' },
+      { axis: 'TF', key: 'T', text: 'I enjoy solving problems by applying principles and frameworks.' },
+
+      // J–P
+      { axis: 'JP', key: 'J', text: 'I like structure, planning, and closing loops early.' },
+      { axis: 'JP', key: 'P', text: 'I keep options open and adapt as new info emerges.' },
+      { axis: 'JP', key: 'J', text: 'I prefer schedules and clear deadlines.' },
+      { axis: 'JP', key: 'P', text: 'I am comfortable with spontaneity and last-minute changes.' },
+      { axis: 'JP', key: 'J', text: 'I feel satisfied when things are decided and organized.' },
+    ];
+
+    const TYPE_DESCRIPTIONS = {
+      ISTJ: 'Responsible, organized, facts-first; values reliability and proven methods.',
+      ISFJ: 'Supportive, detail-oriented caretakers; empathetic with a strong sense of duty.',
+      INFJ: 'Visionary idealists; insightful, empathetic, and values-driven.',
+      INTJ: 'Strategic, independent thinkers; future-oriented problem solvers.',
+      ISTP: 'Pragmatic analyzers; hands-on, adaptable, and calm under pressure.',
+      ISFP: 'Gentle creators; values authenticity, aesthetics, and personal harmony.',
+      INFP: 'Idealistic and imaginative; guided by values and meaning.',
+      INTP: 'Curious theorists; loves systems, models, and elegant logic.',
+      ESTP: 'Energetic realists; action-oriented, resourceful, and bold.',
+      ESFP: 'Enthusiastic performers; people-focused, present, and fun-loving.',
+      ENFP: 'Inspiring explorers; creative, future-focused, and people-centered.',
+      ENTP: 'Inventive debaters; thrives on ideas, novelty, and challenge.',
+      ESTJ: 'Efficient organizers; practical leaders who value order and results.',
+      ESFJ: 'Warm coordinators; community-minded, supportive, and dependable.',
+      ENFJ: 'Empathic mentors; persuasive, organized, and purpose-driven.',
+      ENTJ: 'Commanding strategists; decisive, goal-driven, and systems-minded.',
+    };
+
+    const LS_KEY = 'mbti_answers_v1';
+
+    let answers = loadAnswers();
+    const qsContainer = document.getElementById('questions');
+    const progressEl = document.getElementById('progress');
+    const progressText = document.getElementById('progressText');
+    const incompleteMsg = document.getElementById('incompleteMsg');
+    const resultsEl = document.getElementById('results');
+    const typeBadge = document.getElementById('typeBadge');
+    const typeDesc = document.getElementById('typeDesc');
+    const breakdownEl = document.getElementById('breakdown');
+    const shareLinkEl = document.getElementById('shareLink');
+
+    // Initialize
+    renderQuestions();
+    updateProgress();
+    maybeHydrateFromShareLink();
+
+    document.getElementById('btnSeeResults').addEventListener('click', onSeeResults);
+    document.getElementById('btnReset').addEventListener('click', onReset);
+    document.getElementById('btnShare').addEventListener('click', onShare);
+    document.getElementById('btnPrint').addEventListener('click', () => window.print());
+
+    function renderQuestions() {
+      qsContainer.innerHTML = '';
+      QUESTIONS.forEach((q, idx) => {
+        const value = answers[idx] ?? 0;
+        const card = document.createElement('div');
+        card.className = 'question';
+        card.innerHTML = `
+          <div class="q-top">
+            <div class="q-index">Q${idx+1} · ${q.axis}</div>
+            <div class="q-text">${escapeHtml(q.text)}</div>
+          </div>
+          <div class="scale" role="radiogroup" aria-label="Response scale for question ${idx+1}">
+            ${[1,2,3,4,5,6,7].map(v => `
+              <label>
+                <input type="radio" name="q_${idx}" value="${v}" ${value==v?'checked':''} aria-label="${v}">
+                <span class="dot">${v}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div class="legend"><span>Strongly disagree</span><span>Strongly agree</span></div>
+        `;
+        card.querySelectorAll('input[type="radio"]').forEach(inp => {
+          inp.addEventListener('change', () => {
+            answers[idx] = parseInt(inp.value, 10);
+            saveAnswers();
+            updateProgress();
+          });
+        });
+        qsContainer.appendChild(card);
+      });
+    }
+
+    function updateProgress() {
+      const answered = Object.values(answers).filter(v => v >= 1 && v <= 7).length;
+      progressEl.value = answered;
+      progressText.textContent = answered + ' / ' + QUESTIONS.length + ' answered';
+      incompleteMsg.style.display = 'none';
+    }
+
+    function onSeeResults() {
+      const complete = isComplete();
+      if (!complete) {
+        incompleteMsg.style.display = 'block';
+        resultsEl.style.display = 'none';
+        return;
+      }
+      const result = computeType(answers);
+      const type = result.type;
+      typeBadge.textContent = 'TYPE: ' + type;
+      typeDesc.textContent = TYPE_DESCRIPTIONS[type] || 'Your preferences indicate ' + type + '.';
+      breakdownEl.innerHTML = renderBreakdown(result);
+      resultsEl.style.display = 'block';
+      const link = buildShareLink(type);
+      shareLinkEl.textContent = link;
+    }
+
+    function onReset() {
+      if (!confirm('Clear all answers and results?')) return;
+      answers = {};
+      saveAnswers();
+      renderQuestions();
+      updateProgress();
+      resultsEl.style.display = 'none';
+      history.replaceState({}, '', location.pathname);
+    }
+
+    function onShare() {
+      const complete = isComplete();
+      const result = complete ? computeType(answers) : null;
+      const type = result ? result.type : getTypeFromQuery() || '????';
+      const link = buildShareLink(type);
+      shareLinkEl.textContent = link;
+      copyToClipboard(link).then(() => {
+        alert('Share link copied to clipboard!');
+      }).catch(() => {
+        prompt('Copy your share link:', link);
+      });
+    }
+
+    function isComplete() {
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        if (!(i in answers) || !(answers[i] >= 1 && answers[i] <= 7)) return false;
+      }
+      return true;
+    }
+
+    function computeType(ansObj) {
+      const sums = { E:0, I:0, S:0, N:0, T:0, F:0, J:0, P:0 };
+      QUESTIONS.forEach((q, idx) => {
+        const val = ansObj[idx];
+        if (!val) return;
+        const signed = val - 4;
+        sums[q.key] += signed;
+        const opposite = getOpposite(q.key);
+        sums[opposite] += -signed;
+      });
+
+      const EI = sums.E >= sums.I ? 'E' : 'I';
+      const SN = sums.S >= sums.N ? 'S' : 'N';
+      const TF = sums.T >= sums.F ? 'T' : 'F';
+      const JP = sums.J >= sums.P ? 'J' : 'P';
+      const type = EI + SN + TF + JP;
+
+      const margins = {
+        EI: Math.abs(sums.E - sums.I),
+        SN: Math.abs(sums.S - sums.N),
+        TF: Math.abs(sums.T - sums.F),
+        JP: Math.abs(sums.J - sums.P),
+      };
+
+      const toPct = (m) => Math.min(100, Math.round((m / (QUESTIONS.length/2)) * 100 / 3 * 5));
+      const strength = {
+        EI: toPct(margins.EI),
+        SN: toPct(margins.SN),
+        TF: toPct(margins.TF),
+        JP: toPct(margins.JP),
+      };
+
+      return { type, sums, margins, strength };
+    }
+
+    function renderBreakdown({ sums, strength }) {
+      const row = (a, b, lab) => {
+        const aPct = strength[lab] * (sums[a] >= sums[b] ? 1 : 0);
+        const bPct = strength[lab] * (sums[b] > sums[a] ? 1 : 0);
+        return `
+          <div style="margin:8px 0;">
+            <div class="small">${a} vs ${b}</div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <div style="flex:1; height:10px; background:#0e1431; border:1px solid #1e2a49; border-radius:999px; overflow:hidden;">
+                <div style="height:100%; width:${Math.min(100, aPct)}%; background:linear-gradient(90deg, var(--accent), #8b5cf6);"></div>
+              </div>
+              <div style="flex:1; height:10px; background:#0e1431; border:1px solid #1e2a49; border-radius:999px; overflow:hidden;">
+                <div style="height:100%; width:${Math.min(100, bPct)}%; background:linear-gradient(90deg, var(--accent-2), #60a5fa);"></div>
+              </div>
+            </div>
+            <div class="small" style="display:flex; justify-content:space-between;">
+              <span>${a} preference ~ ${aPct}%</span>
+              <span>${b} preference ~ ${bPct}%</span>
+            </div>
+          </div>
+        `;
+      };
+      return [
+        row('E','I','EI'),
+        row('S','N','SN'),
+        row('T','F','TF'),
+        row('J','P','JP'),
+      ].join('');
+    }
+
+    function getOpposite(pole) {
+      return {E:'I', I:'E', S:'N', N:'S', T:'F', F:'T', J:'P', P:'J'}[pole];
+    }
+
+    function loadAnswers() {
+      try {
+        const raw = localStorage.getItem(LS_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveAnswers() {
+      try {
+        localStorage.setItem(LS_KEY, JSON.stringify(answers));
+      } catch {}
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function buildShareLink(type) {
+      const url = new URL(location.href);
+      url.searchParams.set('type', type);
+      return url.toString();
+    }
+
+    function getTypeFromQuery() {
+      const url = new URL(location.href);
+      const t = (url.searchParams.get('type') || '').toUpperCase().replace(/[^A-Z]/g,'');
+      if (t.length === 4) return t;
+      return null;
+    }
+
+    function maybeHydrateFromShareLink() {
+      const t = getTypeFromQuery();
+      if (!t) return;
+      typeBadge.textContent = 'TYPE: ' + t;
+      typeDesc.textContent = TYPE_DESCRIPTIONS[t] || 'Shared result: ' + t;
+      breakdownEl.innerHTML = '<div class="small">This is a shared link preview. Take the assessment to see your personalized breakdown.</div>';
+      const link = buildShareLink(t);
+      shareLinkEl.textContent = link;
+      document.getElementById('results').style.display = 'block';
+    }
+
+    async function copyToClipboard(text) {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+    }
+  </script>
+</body>
+</html>

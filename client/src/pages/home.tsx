@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowRight, Brain, Users, BarChart3, Scale, Cpu } from "lucide-react";
+import { ArrowRight, Brain, Users, BarChart3, Scale, Cpu, ClipboardCheck } from "lucide-react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 
@@ -32,8 +32,8 @@ export default function Home() {
           <Link href="/dashboard">
             <Button variant="ghost">Analytics</Button>
           </Link>
-          <Link href="/types">
-            <Button>Explore Types</Button>
+          <Link href="/assessment">
+            <Button>Take Quiz</Button>
           </Link>
         </div>
       </nav>
@@ -54,9 +54,9 @@ export default function Home() {
             Explore the 16 personality types, compare traits, and discover insights powered by our advanced analytics engine.
           </motion.p>
           <motion.div variants={item} className="flex gap-4 justify-center">
-            <Link href="/types">
+            <Link href="/assessment">
               <Button size="lg" className="rounded-full px-8 h-12 text-base">
-                Start Exploring <ArrowRight className="ml-2 h-4 w-4" />
+                Take Assessment <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </Link>
             <Link href="/compare">
@@ -68,7 +68,26 @@ export default function Home() {
         </motion.div>
 
         {/* Features Grid */}
-        <div className="grid md:grid-cols-4 gap-6">
+        <div className="grid md:grid-cols-3 lg:grid-cols-5 gap-4">
+          <Link href="/assessment">
+            <motion.div 
+              whileHover={{ y: -5 }}
+              className="cursor-pointer"
+            >
+              <Card className="h-full glass-card hover:border-primary/50 transition-colors bg-primary/5">
+                <CardHeader>
+                  <div className="w-12 h-12 rounded-2xl bg-primary/20 flex items-center justify-center mb-4 text-primary">
+                    <ClipboardCheck className="h-6 w-6" />
+                  </div>
+                  <CardTitle className="font-serif text-lg">Assessment</CardTitle>
+                  <CardDescription>
+                    Discover your type with our 20-question quiz.
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+            </motion.div>
+          </Link>
+
           <Link href="/types">
             <motion.div 
               whileHover={{ y: -5 }}
@@ -79,9 +98,9 @@ export default function Home() {
                   <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center mb-4 text-primary">
                     <Users className="h-6 w-6" />
                   </div>
-                  <CardTitle className="font-serif text-xl">Library</CardTitle>
+                  <CardTitle className="font-serif text-lg">Library</CardTitle>
                   <CardDescription>
-                    Detailed breakdowns of all 16 personality types.
+                    Detailed breakdowns of all 16 types.
                   </CardDescription>
                 </CardHeader>
               </Card>
@@ -98,7 +117,7 @@ export default function Home() {
                   <div className="w-12 h-12 rounded-2xl bg-chart-2/10 flex items-center justify-center mb-4 text-chart-2">
                     <Scale className="h-6 w-6" />
                   </div>
-                  <CardTitle className="font-serif text-xl">Compare</CardTitle>
+                  <CardTitle className="font-serif text-lg">Compare</CardTitle>
                   <CardDescription>
                     See how different personalities interact.
                   </CardDescription>
@@ -117,9 +136,9 @@ export default function Home() {
                   <div className="w-12 h-12 rounded-2xl bg-chart-4/10 flex items-center justify-center mb-4 text-chart-4">
                     <BarChart3 className="h-6 w-6" />
                   </div>
-                  <CardTitle className="font-serif text-xl">Analytics</CardTitle>
+                  <CardTitle className="font-serif text-lg">Analytics</CardTitle>
                   <CardDescription>
-                    Real-time tracking of engagement and trends.
+                    Real-time tracking of engagement.
                   </CardDescription>
                 </CardHeader>
               </Card>
@@ -131,14 +150,14 @@ export default function Home() {
               whileHover={{ y: -5 }}
               className="cursor-pointer"
             >
-              <Card className="h-full glass-card hover:border-primary/50 transition-colors border-primary/20 bg-primary/5">
+              <Card className="h-full glass-card hover:border-primary/50 transition-colors">
                 <CardHeader>
-                  <div className="w-12 h-12 rounded-2xl bg-primary/20 flex items-center justify-center mb-4 text-primary">
+                  <div className="w-12 h-12 rounded-2xl bg-destructive/10 flex items-center justify-center mb-4 text-destructive">
                     <Cpu className="h-6 w-6" />
                   </div>
-                  <CardTitle className="font-serif text-xl">Runtime</CardTitle>
+                  <CardTitle className="font-serif text-lg">OS Runtime</CardTitle>
                   <CardDescription>
-                    Monitor Identity, Neuro & Quantum states.
+                    Monitor Identity & Neuro states.
                   </CardDescription>
                 </CardHeader>
               </Card>
