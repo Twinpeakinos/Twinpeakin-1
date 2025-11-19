@@ -1,0 +1,251 @@
+runtime_json_schema:
+    Identity_Core:
+      type: object
+      properties:
+        pronoun: { type: string }
+        core_self: { type: string }
+        field_self: { type: string }
+        values:
+          type: array
+          items: { type: string }
+        runtime_mode: { type: string }
+        behavior_loop:
+          type: array
+          items: { type: string }
+        evolution_path: { type: string }
+      required:
+        - pronoun
+        - core_self
+        - field_self
+        - values
+        - runtime_mode
+
+    ModeEngine:
+      type: object
+      properties:
+        version: { type: string }
+        modes:
+          type: object
+          properties:
+            core:
+              type: object
+              properties:
+                name: { type: string }
+                priority: { type: string }
+                tone: { type: string }
+            field:
+              type: object
+              properties:
+                name: { type: string }
+                priority: { type: string }
+                tone: { type: string }
+            fusion:
+              type: object
+              properties:
+                name: { type: string }
+                priority: { type: string }
+                tone: { type: string }
+        signals:
+          type: object
+          properties:
+            thresholds:
+              type: object
+              properties:
+                overwhelm: { type: number }
+                agitation: { type: number }
+                calm: { type: number }
+        crisis_override:
+          type: object
+          properties:
+            mode: { type: string }
+            sequence:
+              type: array
+              items: { type: string }
+
+    NeuroRuntime:
+      type: object
+      properties:
+        baseline:
+          type: object
+          properties:
+            days: { type: integer }
+            probes_per_day: { type: integer }
+            logger: { type: string }
+        interventions:
+          type: object
+          properties:
+            active:
+              type: array
+              items: { type: string }
+            duration_days: { type: integer }
+        roi:
+          type: object
+          properties:
+            compute: { type: boolean }
+            rollback_if: { type: string }
+
+    Copilot_Runtime:
+      type: object
+      properties:
+        pricing:
+          type: object
+          properties:
+            service_fee: { type: integer }
+            labor_standard:
+              type: array
+              items: { type: integer }
+            labor_sealed: { type: integer }
+            markup_rules:
+              type: array
+              items:
+                type: object
+                properties:
+                  max: { type: integer }
+                  markup: { type: number }
+        diagnostics:
+          type: object
+        comms:
+          type: object
+
+    QuantumRuntime:
+      type: object
+      properties:
+        hilbert_dim: { type: integer }
+        basis: { type: string }
+        values_projection: { type: boolean }
+        hamiltonian:
+          type: object
+          properties:
+            values: { type: number }
+            goal: { type: number }
+            cost: { type: number }
+            reward: { type: number }
+            context: { type: number }
+        readiness_gate:
+          type: object
+          properties:
+            kappa: { type: number }
+            trigger: { type: string }
+
+  python_modules:
+    identity_core_py: |
+      class IdentityCore:
+          def __init__(self, config):
+              self.pronoun = config["pronoun"]
+              self.core_self = config["core_self"]
+              self.field_self = config["field_self"]
+              self.values = config["values"]
+              self.runtime_mode = config["runtime_mode"]
+              self.behavior_loop = config["behavior_loop"]
+              self.evolution_path = config["evolution_path"]
+
+          def describe(self):
+              return {
+                  "pronoun": self.pronoun,
+                  "core": self.core_self,
+                  "field": self.field_self,
+                  "values": self.values,
+                  "mode": self.runtime_mode,
+                  "loop": self.behavior_loop
+              }
+
+    mode_engine_py: |
+      class ModeEngine:
+          def __init__(self, config):
+              self.modes = config["modes"]
+              self.thresholds = config["signals"]["thresholds"]
+              self.crisis = config["crisis_override"]
+              self.current_mode = "field"
+
+          def evaluate_text(self, text, stress_value=0.0):
+              t = text.lower()
+              if stress_value >= self.thresholds["overwhelm"]:
+                  self.current_mode = self.crisis["mode"]
+              elif any(k in t for k in ["feel","meaning","reflect","identity"]):
+                  self.current_mode = "core"
+              elif any(k in t for k in ["plan","quote","execute","diagnose"]):
+                  self.current_mode = "field"
+              return self.current_mode
+
+    neuro_runtime_py: |
+      class NeuroRuntime:
+          def __init__(self, config):
+              self.baseline = config["baseline"]
+              self.interventions = config["interventions"]
+              self.roi = config["roi"]
+              self.state = "stable"
+              self.metrics = {"agitation":0.0,"fatigue":0.0,"drift":0.0}
+
+          def update(self, **kwargs):
+              for k,v in kwargs.items():
+                  if k in self.metrics:
+                      self.metrics[k] = v
+
+          def assess(self):
+              avg = sum(self.metrics.values()) / len(self.metrics)
+              if avg > 0.72:
+                  self.state = "overwhelm"
+              elif avg > 0.45:
+                  self.state = "mild"
+              else:
+                  self.state = "stable"
+              return self.state
+
+    copilot_runtime_py: |
+      class Copilot:
+          def __init__(self, config):
+              self.pricing = config["pricing"]
+              self.templates = config["comms"]["email_templates"]
+
+          def compute_quote(self, part_cost, labor_hours):
+              brackets = self.pricing["markup_rules"]
+              markup = 1.25
+              for b in brackets:
+                  if part_cost <= b["max"]:
+                      markup = b["markup"]
+                      break
+              parts_total = part_cost * markup
+              labor = self.pricing["labor_standard"][0] * labor_hours
+              total = parts_total + labor + self.pricing["service_fee"]
+              return {
+                  "parts_total": round(parts_total,2),
+                  "labor_total": round(labor,2),
+                  "total": round(total,2)
+              }
+
+    quantum_runtime_py: |
+      class QuantumRuntime:
+          def __init__(self, config):
+              self.dim = config["hilbert_dim"]
+              self.hamiltonian = config["hamiltonian"]
+              self.kappa = config["readiness_gate"]["kappa"]
+
+          def compute_state(self, values):
+              weighted = (
+                  values["goal"] * self.hamiltonian["goal"] +
+                  values["context"] * self.hamiltonian["context"] +
+                  values["reward"] * self.hamiltonian["reward"]
+              )
+              return weighted / self.dim
+
+          def should_commit(self, readiness):
+              return readiness >= self.kappa
+
+  loader_interface: |
+    import yaml, json
+
+    def load_yaml_to_json(path):
+        with open(path,"r") as f:
+            data = yaml.safe_load(f)
+        return json.dumps(data, indent=2)
+
+    def load_modules(config_json):
+        config = json.loads(config_json)
+        identity = IdentityCore(config["Identity_Core"])
+        mode = ModeEngine(config["ModeEngine"])
+        neuro = NeuroRuntime(config["NeuroRuntime"])
+        copilot = Copilot(config["Copilot_Runtime"])
+        quantum = QuantumRuntime(config["QuantumRuntime"])
+        return identity, mode, neuro, copilot, quantum
+
+  ready_for_app_development: true
