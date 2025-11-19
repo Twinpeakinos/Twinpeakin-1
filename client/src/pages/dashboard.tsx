@@ -62,7 +62,7 @@ export default function Dashboard() {
                 </Button>
               }
               planName="Pro Analytics"
-              price="$19.00"
+              price="$10.99"
             />
             <Button variant="outline" onClick={() => analyticsEngine.flushEvents()}>
               Flush Buffer
