@@ -84,9 +84,9 @@ export default function SystemRuntime() {
             <div>
               <h1 className="text-2xl md:text-3xl font-bold tracking-tight flex items-center gap-2">
                 <Activity className="h-6 w-6 md:h-8 md:w-8 text-primary" />
-                TwinPeakingOS <span className="text-muted-foreground text-lg font-normal">FS-1.1</span>
+                Twinpeakin <span className="text-muted-foreground text-lg font-normal">OS Runtime</span>
               </h1>
-              <p className="text-muted-foreground text-xs md:text-sm">Unified Internal Operating System</p>
+              <p className="text-muted-foreground text-xs md:text-sm">Unified Internal Operating System by Connor Belanger</p>
             </div>
           </div>
           <Badge variant={thermalLevel >= 3 ? "destructive" : "outline"} className="text-sm md:text-lg px-4 py-1">

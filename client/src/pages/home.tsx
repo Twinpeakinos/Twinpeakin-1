@@ -26,7 +26,7 @@ export default function Home() {
       <nav className="flex items-center justify-between p-6 max-w-7xl mx-auto">
         <div className="flex items-center gap-2 font-serif text-2xl font-bold text-primary">
           <Brain className="h-8 w-8" />
-          <span>Psyche.AI</span>
+          <span>Twinpeakin</span>
         </div>
         <div className="flex gap-4">
           <Link href="/dashboard">
@@ -164,6 +164,10 @@ export default function Home() {
             </motion.div>
           </Link>
         </div>
+
+        <footer className="mt-24 text-center text-muted-foreground text-sm">
+          <p>Twinpeakin by Connor Belanger</p>
+        </footer>
       </main>
     </div>
   );

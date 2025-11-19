@@ -14,7 +14,7 @@ type CommandLog = {
 
 const COMMAND_RESPONSES: Record<string, string[]> = {
   '@boot': [
-    'Initializing TwinPeakingOS...',
+    'Initializing Twinpeakin OS...',
     'Identity Layer... ONLINE',
     'Mission Lock... ENGAGED',
     'System Ready. Operator in command.'
@@ -60,7 +60,7 @@ const COMMAND_RESPONSES: Record<string, string[]> = {
 export function CommandTerminal() {
   const [input, setInput] = useState("");
   const [logs, setLogs] = useState<CommandLog[]>([
-    { id: 'init', type: 'system', text: 'TwinPeakingOS v1.1 Ready. Waiting for @boot...', timestamp: new Date() }
+    { id: 'init', type: 'system', text: 'Twinpeakin OS v1.1 Ready. Waiting for @boot...', timestamp: new Date() }
   ]);
   const scrollRef = useRef<HTMLDivElement>(null);
 
