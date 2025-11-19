@@ -8,6 +8,7 @@ import Home from "@/pages/home";
 import Dashboard from "@/pages/dashboard";
 import PersonalityTypes from "@/pages/types";
 import Compare from "@/pages/compare";
+import SystemRuntime from "@/pages/runtime";
 import { useEffect } from "react";
 import { analyticsEngine } from "./lib/analytics";
 
@@ -30,6 +31,7 @@ function Router() {
       <Route path="/types" component={PersonalityTypes} />
       <Route path="/compare" component={Compare} />
       <Route path="/dashboard" component={Dashboard} />
+      <Route path="/runtime" component={SystemRuntime} />
       <Route component={NotFound} />
     </Switch>
   );

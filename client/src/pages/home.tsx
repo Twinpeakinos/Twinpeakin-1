@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowRight, Brain, Users, BarChart3, Scale } from "lucide-react";
+import { ArrowRight, Brain, Users, BarChart3, Scale, Cpu } from "lucide-react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 
@@ -68,7 +68,7 @@ export default function Home() {
         </motion.div>
 
         {/* Features Grid */}
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-4 gap-6">
           <Link href="/types">
             <motion.div 
               whileHover={{ y: -5 }}
@@ -79,16 +79,11 @@ export default function Home() {
                   <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center mb-4 text-primary">
                     <Users className="h-6 w-6" />
                   </div>
-                  <CardTitle className="font-serif text-2xl">Personality Library</CardTitle>
+                  <CardTitle className="font-serif text-xl">Library</CardTitle>
                   <CardDescription>
-                    Detailed breakdowns of all 16 Myers-Briggs personality types.
+                    Detailed breakdowns of all 16 personality types.
                   </CardDescription>
                 </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">
-                    Dive deep into cognitive functions, strengths, weaknesses, and relationship compatibility.
-                  </p>
-                </CardContent>
               </Card>
             </motion.div>
           </Link>
@@ -103,16 +98,11 @@ export default function Home() {
                   <div className="w-12 h-12 rounded-2xl bg-chart-2/10 flex items-center justify-center mb-4 text-chart-2">
                     <Scale className="h-6 w-6" />
                   </div>
-                  <CardTitle className="font-serif text-2xl">Compare Types</CardTitle>
+                  <CardTitle className="font-serif text-xl">Compare</CardTitle>
                   <CardDescription>
-                    See how different personalities interact and clash.
+                    See how different personalities interact.
                   </CardDescription>
                 </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">
-                    Side-by-side analysis of any two types to understand dynamic compatibility.
-                  </p>
-                </CardContent>
               </Card>
             </motion.div>
           </Link>
@@ -127,16 +117,30 @@ export default function Home() {
                   <div className="w-12 h-12 rounded-2xl bg-chart-4/10 flex items-center justify-center mb-4 text-chart-4">
                     <BarChart3 className="h-6 w-6" />
                   </div>
-                  <CardTitle className="font-serif text-2xl">Live Analytics</CardTitle>
+                  <CardTitle className="font-serif text-xl">Analytics</CardTitle>
                   <CardDescription>
                     Real-time tracking of engagement and trends.
                   </CardDescription>
                 </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">
-                    Watch our Analytics Engine in action as it tracks views, comparisons, and interactions.
-                  </p>
-                </CardContent>
+              </Card>
+            </motion.div>
+          </Link>
+
+          <Link href="/runtime">
+            <motion.div 
+              whileHover={{ y: -5 }}
+              className="cursor-pointer"
+            >
+              <Card className="h-full glass-card hover:border-primary/50 transition-colors border-primary/20 bg-primary/5">
+                <CardHeader>
+                  <div className="w-12 h-12 rounded-2xl bg-primary/20 flex items-center justify-center mb-4 text-primary">
+                    <Cpu className="h-6 w-6" />
+                  </div>
+                  <CardTitle className="font-serif text-xl">Runtime</CardTitle>
+                  <CardDescription>
+                    Monitor Identity, Neuro & Quantum states.
+                  </CardDescription>
+                </CardHeader>
               </Card>
             </motion.div>
           </Link>
