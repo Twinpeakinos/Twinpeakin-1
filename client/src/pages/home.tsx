@@ -25,9 +25,12 @@ export default function Home() {
     <div className="min-h-screen bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/20 via-background to-background">
       {/* Navigation */}
       <nav className="flex items-center justify-between p-6 max-w-7xl mx-auto">
-        <div className="flex items-center gap-2 font-serif text-2xl font-bold text-primary">
-          <Brain className="h-8 w-8" />
-          <span>Twinpeakin</span>
+        <div className="flex flex-col">
+          <div className="flex items-center gap-2 font-serif text-2xl font-bold text-primary">
+            <Brain className="h-8 w-8" />
+            <span>Twinpeakin</span>
+          </div>
+          <span className="text-xs text-muted-foreground font-medium tracking-wide pl-10">created by Connor belanger</span>
         </div>
         <div className="flex gap-4">
           <Link href="/dashboard">
