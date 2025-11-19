@@ -49,78 +49,77 @@
   --radius: 0.5rem;
 }
 
-/* Theme: Ethereal Modern Psychology */
-/* Light Mode: Soft, airy, clinical but warm */
+/* Theme: Midnight Blue & Black */
 :root {
-  --background: 240 20% 98%; /* Very light lavender-gray */
-  --foreground: 240 10% 20%; /* Dark graphite */
+  /* Base: Deep Black/Blue */
+  --background: 222 47% 11%;
+  --foreground: 210 40% 98%;
 
-  --card: 0 0% 100%;
-  --card-foreground: 240 10% 20%;
+  /* Cards: Slightly lighter/bluer than background */
+  --card: 217 33% 17%;
+  --card-foreground: 210 40% 98%;
 
-  --popover: 0 0% 100%;
-  --popover-foreground: 240 10% 20%;
+  --popover: 217 33% 17%;
+  --popover-foreground: 210 40% 98%;
 
-  --primary: 260 60% 60%; /* Medium soft purple */
-  --primary-foreground: 0 0% 100%;
+  /* Primary: Electric Blue */
+  --primary: 217 91% 60%;
+  --primary-foreground: 222 47% 11%;
 
-  --secondary: 240 20% 92%; /* Light gray-blue */
-  --secondary-foreground: 240 10% 20%;
+  /* Secondary: Muted Blue/Gray */
+  --secondary: 217 33% 17%;
+  --secondary-foreground: 210 40% 98%;
 
-  --muted: 240 20% 96%;
-  --muted-foreground: 240 10% 50%;
+  --muted: 217 33% 17%;
+  --muted-foreground: 215 20% 65%;
 
-  --accent: 260 60% 96%; /* Very light purple tint */
-  --accent-foreground: 260 60% 40%;
+  --accent: 217 91% 60%;
+  --accent-foreground: 222 47% 11%;
 
-  --destructive: 0 84% 60%;
-  --destructive-foreground: 0 0% 98%;
+  --destructive: 0 62% 30%;
+  --destructive-foreground: 210 40% 98%;
 
-  --border: 240 20% 90%;
-  --input: 240 20% 90%;
-  --ring: 260 60% 60%;
-
-  --chart-1: 260 60% 60%;
-  --chart-2: 190 80% 60%;
-  --chart-3: 320 60% 70%;
-  --chart-4: 45 90% 60%;
-  --chart-5: 20 80% 60%;
+  --border: 217 33% 25%;
+  --input: 217 33% 25%;
+  --ring: 217 91% 60%;
+  
+  /* Charts: Neon variations */
+  --chart-1: 217 91% 60%; /* Blue */
+  --chart-2: 190 90% 50%; /* Cyan */
+  --chart-3: 260 80% 65%; /* Purple */
+  --chart-4: 320 70% 60%; /* Pink */
+  --chart-5: 45 90% 60%;  /* Yellow */
 }
 
 .dark {
-  --background: 240 30% 10%; /* Deep indigo-black */
-  --foreground: 240 10% 90%;
+  /* Even Darker for true dark mode users, closer to pure black */
+  --background: 0 0% 0%; 
+  --foreground: 210 40% 98%;
 
-  --card: 240 25% 14%;
-  --card-foreground: 240 10% 90%;
+  --card: 222 47% 11%;
+  --card-foreground: 210 40% 98%;
 
-  --popover: 240 25% 14%;
-  --popover-foreground: 240 10% 90%;
+  --popover: 222 47% 11%;
+  --popover-foreground: 210 40% 98%;
 
-  --primary: 260 70% 70%; /* Bright lavender */
-  --primary-foreground: 240 30% 10%;
+  --primary: 217 91% 60%;
+  --primary-foreground: 0 0% 0%;
 
-  --secondary: 240 20% 20%;
-  --secondary-foreground: 240 10% 90%;
+  --secondary: 222 47% 11%;
+  --secondary-foreground: 210 40% 98%;
 
-  --muted: 240 20% 20%;
-  --muted-foreground: 240 10% 60%;
+  --muted: 222 47% 11%;
+  --muted-foreground: 215 20% 65%;
 
-  --accent: 260 40% 20%;
-  --accent-foreground: 260 70% 80%;
+  --accent: 217 91% 60%;
+  --accent-foreground: 0 0% 0%;
 
   --destructive: 0 62% 30%;
-  --destructive-foreground: 0 0% 98%;
+  --destructive-foreground: 210 40% 98%;
 
-  --border: 240 20% 20%;
-  --input: 240 20% 20%;
-  --ring: 260 70% 70%;
-  
-  --chart-1: 260 70% 70%;
-  --chart-2: 190 80% 60%;
-  --chart-3: 320 60% 70%;
-  --chart-4: 45 90% 60%;
-  --chart-5: 20 80% 60%;
+  --border: 217 33% 20%;
+  --input: 217 33% 20%;
+  --ring: 217 91% 60%;
 }
 
 @layer base {
@@ -132,10 +131,10 @@
   }
 }
 
-/* Custom Utility Classes for "Ethereal" feel */
+/* Custom Utility Classes */
 @layer utilities {
   .glass-card {
-    @apply bg-white/80 dark:bg-black/40 backdrop-blur-md border border-white/20 dark:border-white/10 shadow-sm;
+    @apply bg-black/40 backdrop-blur-md border border-white/10 shadow-sm;
   }
   
   .text-balance {
